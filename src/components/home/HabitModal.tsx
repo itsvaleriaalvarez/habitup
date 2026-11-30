@@ -1,12 +1,12 @@
-
 import { useEffect, useState } from 'react';
 import {
-    Modal,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { Habit } from '../../storage/habits';
 
@@ -38,7 +38,29 @@ export default function HabitModal({
     const cleanTitle = title.trim();
     const cleanSubtitle = subtitle.trim();
 
-    if (!cleanTitle || !cleanSubtitle) return;
+    if (!cleanTitle && !cleanSubtitle) {
+      Alert.alert(
+        'Campos incompletos',
+        'Por favor ingresa el nombre del hábito y tu meta.'
+      );
+      return;
+    }
+
+    if (!cleanTitle) {
+      Alert.alert(
+        'Falta el nombre',
+        'Debes llenar el nombre del hábito antes de guardar.'
+      );
+      return;
+    }
+
+    if (!cleanSubtitle) {
+      Alert.alert(
+        'Falta tu meta',
+        'Debes llenar el campo "Tu meta" antes de guardar.'
+      );
+      return;
+    }
 
     onSave(cleanTitle, cleanSubtitle);
   };

@@ -1,16 +1,18 @@
-
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-    Alert,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
+
+const PROFILE_STORAGE_KEY = '@habitup_profile_data';
 
 const sections = [
   {
@@ -83,7 +85,44 @@ const programFields = [
 
 export default function ProfileSections() {
   const [expanded, setExpanded] = useState<number | null>(0);
+  const [formData, setFormData] = useState<Record<string, string>>({});
   const router = useRouter();
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      try {
+        const saved = await AsyncStorage.getItem(PROFILE_STORAGE_KEY);
+        if (saved) {
+          setFormData(JSON.parse(saved));
+        }
+      } catch (error) {
+        console.error('Error al cargar el perfil:', error);
+      }
+    };
+    loadProfile();
+  }, []);
+
+  const handleFieldChange = (field: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const handleSaveProfile = async (sectionTitle: string) => {
+    try {
+      await AsyncStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(formData));
+      Alert.alert(
+        'Información guardada',
+        `Los cambios en "${sectionTitle}" se guardaron correctamente.`
+      );
+    } catch (error) {
+      Alert.alert(
+        'Error al guardar',
+        'No se pudo guardar la información. Intenta nuevamente.'
+      );
+    }
+  };
 
   const openHealthOption = (option: string) => {
     if (option === 'Historial de progreso') {
@@ -176,6 +215,8 @@ export default function ProfileSections() {
                     return (
                       <TextInput
                         key={option}
+                        value={formData[option] ?? ''}
+                        onChangeText={(text) => handleFieldChange(option, text)}
                         style={styles.input}
                         placeholder={option}
                         placeholderTextColor="#8EAAEE"
@@ -220,6 +261,15 @@ export default function ProfileSections() {
                     </Pressable>
                   );
                 })}
+
+                {index < 4 && (
+                  <Pressable
+                    style={styles.saveButton}
+                    onPress={() => handleSaveProfile(section.title)}
+                  >
+                    <Text style={styles.saveButtonText}>Guardar cambios</Text>
+                  </Pressable>
+                )}
               </View>
             )}
           </View>
@@ -279,5 +329,18 @@ const styles = StyleSheet.create({
   optionText: {
     color: '#0047D5',
     fontSize: 12,
+  },
+  saveButton: {
+    backgroundColor: '#F18701',
+    height: 40,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
   },
 });
