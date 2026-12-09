@@ -1,4 +1,3 @@
-
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -28,6 +27,8 @@ export default function ProgressCard() {
         </Text>
 
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Ver progreso"
           style={styles.button}
           onPress={() => router.push('/progress' as never)}
         >
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
     maxWidth: 195,
   },
   button: {
-    backgroundColor: '#F18701',
+    backgroundColor: '#B45309',
     borderRadius: 20,
     paddingHorizontal: 13,
     paddingVertical: 8,

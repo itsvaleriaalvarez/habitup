@@ -1,4 +1,3 @@
-
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import {
@@ -9,7 +8,7 @@ import {
 } from 'react-native';
 
 const BLUE = '#0047D5';
-const ORANGE = '#F18701';
+const ORANGE = '#B45309';
 const WHITE = '#FFFFFF';
 
 type Props = {

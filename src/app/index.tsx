@@ -1,5 +1,5 @@
-
 import { useRouter } from 'expo-router';
+import Head from 'expo-router/head';
 import { useEffect, useState } from 'react';
 import {
   Modal,
@@ -27,7 +27,7 @@ import {
 } from '../storage/habits';
 
 const BLUE = '#0047D5';
-const ORANGE = '#F18701';
+const ORANGE = '#B45309';
 const RED = '#D93025';
 
 export default function HomeScreen() {
@@ -126,6 +126,14 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
+      <Head>
+        <title>HabitUp - Seguimiento de Hábitos y Rutinas</title>
+        <meta
+          name="description"
+          content="HabitUp es tu aplicación para crear, seguir y cumplir tus hábitos y rutinas diarias de entrenamiento y bienestar."
+        />
+      </Head>
+
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
@@ -137,9 +145,15 @@ export default function HomeScreen() {
 
         <View style={styles.section}>
           <View style={styles.heading}>
-            <Text style={styles.title}>Tu Rutina de Hoy</Text>
+            <Text accessibilityRole="header" style={styles.title}>
+              Tu Rutina de Hoy
+            </Text>
 
-            <Pressable onPress={() => router.push('/routines' as never)}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Ver rutina completa"
+              onPress={() => router.push('/routines' as never)}
+            >
               <Text style={styles.action}>Ver rutina</Text>
             </Pressable>
           </View>
@@ -149,7 +163,9 @@ export default function HomeScreen() {
 
         <View style={styles.section}>
           <View style={styles.heading}>
-            <Text style={styles.title}>Hábitos de hoy</Text>
+            <Text accessibilityRole="header" style={styles.title}>
+              Hábitos de hoy
+            </Text>
           </View>
 
           <TodayHabits
@@ -189,6 +205,7 @@ export default function HomeScreen() {
 
             <View style={styles.confirmActions}>
               <Pressable
+                accessibilityRole="button"
                 style={styles.cancelButton}
                 onPress={() => setHabitToDelete(null)}
               >
@@ -196,6 +213,7 @@ export default function HomeScreen() {
               </Pressable>
 
               <Pressable
+                accessibilityRole="button"
                 style={styles.deleteButton}
                 onPress={confirmDeleteHabit}
               >

@@ -1,4 +1,3 @@
-
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -34,6 +33,8 @@ export default function TodayRoutine() {
         </View>
 
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Comenzar rutina"
           style={styles.button}
           onPress={() => router.push('/routines' as never)}
         >
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   button: {
-    backgroundColor: '#F18701',
+    backgroundColor: '#B45309',
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 8,

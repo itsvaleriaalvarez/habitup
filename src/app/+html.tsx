@@ -13,6 +13,8 @@ export default function Root({ children }: PropsWithChildren) {
           name="description"
           content="HabitUp es tu aplicación para crear, seguir y cumplir tus hábitos y rutinas diarias de entrenamiento y bienestar."
         />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://itsvaleriaalvarez.github.io/habitup/" />
         <ScrollViewStyleReset />
       </head>
       <body>{children}</body>

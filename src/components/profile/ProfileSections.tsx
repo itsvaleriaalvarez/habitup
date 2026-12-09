@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   Alert,
+  Linking,
   Pressable,
   StyleSheet,
   Text,
@@ -13,6 +14,7 @@ import {
 } from 'react-native';
 
 const PROFILE_STORAGE_KEY = '@habitup_profile_data';
+const PRIVACY_POLICY_URL = 'https://itsvaleriaalvarez.github.io/habitup/privacidad.html';
 
 const sections = [
   {
@@ -25,8 +27,7 @@ const sections = [
       'Correo electrónico',
       'Número de teléfono',
       'Cambiar contraseña',
-      'Privacidad y seguridad',
-      'Cerrar sesión',
+      'Política de privacidad',
     ],
   },
   {
@@ -198,6 +199,7 @@ export default function ProfileSections() {
                     return (
                       <Pressable
                         key={option}
+                        accessibilityRole="button"
                         style={styles.option}
                         onPress={() => openHealthOption(option)}
                       >
@@ -219,7 +221,7 @@ export default function ProfileSections() {
                         onChangeText={(text) => handleFieldChange(option, text)}
                         style={styles.input}
                         placeholder={option}
-                        placeholderTextColor="#8EAAEE"
+                        placeholderTextColor="#5C7CFA"
                         keyboardType={
                           option === 'Edad' ||
                           option === 'Horas de sueño' ||
@@ -244,18 +246,15 @@ export default function ProfileSections() {
                   return (
                     <Pressable
                       key={option}
+                      accessibilityRole="button"
+                      accessibilityLabel="Ver política de privacidad"
                       style={styles.option}
-                      onPress={() =>
-                        Alert.alert(
-                          option,
-                          'Esta opción estará disponible próximamente.',
-                        )
-                      }
+                      onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
                     >
                       <Text style={styles.optionText}>{option}</Text>
                       <Ionicons
-                        name="chevron-forward"
-                        size={19}
+                        name="open-outline"
+                        size={18}
                         color="#0047D5"
                       />
                     </Pressable>
@@ -264,6 +263,7 @@ export default function ProfileSections() {
 
                 {index < 4 && (
                   <Pressable
+                    accessibilityRole="button"
                     style={styles.saveButton}
                     onPress={() => handleSaveProfile(section.title)}
                   >
@@ -329,9 +329,10 @@ const styles = StyleSheet.create({
   optionText: {
     color: '#0047D5',
     fontSize: 12,
+    fontWeight: '600',
   },
   saveButton: {
-    backgroundColor: '#F18701',
+    backgroundColor: '#B45309',
     height: 40,
     borderRadius: 16,
     alignItems: 'center',
