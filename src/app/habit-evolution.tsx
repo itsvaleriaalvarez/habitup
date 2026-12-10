@@ -1,43 +1,16 @@
-
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
-  View,
+  View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomNavigation from '../components/BottomNavigation';
-
-const habits = [
-  {
-    name: 'Tomar agua',
-    progress: 0.85,
-    completed: '6 de 8 días',
-    icon: 'water-outline' as const,
-  },
-  {
-    name: 'Hacer ejercicio',
-    progress: 0.7,
-    completed: '5 de 7 días',
-    icon: 'barbell-outline' as const,
-  },
-  {
-    name: 'Leer 20 minutos',
-    progress: 0.6,
-    completed: '4 de 7 días',
-    icon: 'book-outline' as const,
-  },
-  {
-    name: 'Dormir temprano',
-    progress: 0.9,
-    completed: '6 de 7 días',
-    icon: 'moon-outline' as const,
-  },
-];
+import { loadPeriodProgress } from '../storage/progress';
 
 export default function HabitEvolutionScreen() {
   const router = useRouter();
@@ -47,8 +20,31 @@ export default function HabitEvolutionScreen() {
     params.period === 'Mes' ? 'Mes' : 'Semana',
   );
 
-  const completion = period === 'Semana' ? '85%' : '78%';
-  const completedDays =
+ const [data, setData] = useState<
+  Awaited<ReturnType<typeof loadPeriodProgress>> | null
+>(null);
+
+useFocusEffect(
+  useCallback(() => {
+    let active = true;
+
+    loadPeriodProgress(period).then(result => {
+      if (active) {
+        setData(result);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [period])
+);
+
+const habits: Awaited<ReturnType<typeof loadPeriodProgress>>['habits'] = data?.habits || [];
+const completion = (data?.percentage || 0) + '%';
+const completedDays =
+  (data?.activeDays || 0) + ' de ' +
+  (period === 'Mes' ? 30 : 7) + ' días activos';
     period === 'Semana' ? '6 de 7 días' : '23 de 30 días';
 
   return (
@@ -128,7 +124,7 @@ export default function HabitEvolutionScreen() {
 
         <View style={styles.habitsContainer}>
           {habits.map((habit) => (
-            <View key={habit.name} style={styles.habitCard}>
+        <View key={habit.id} style={styles.habitCard}>
               <View style={styles.habitHeader}>
                 <View style={styles.habitIcon}>
                   <Ionicons

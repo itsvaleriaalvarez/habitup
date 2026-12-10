@@ -1,6 +1,17 @@
 ﻿
 # Changelog - HabitUp
 
+## [1.3.2] - 2026-12-10
+### Corregido
+- Calculo del progreso semanal y mensual mediante el historial real de habitos.
+- Actualizacion dinamica de porcentajes, graficos y estadisticas.
+- Lista de evolucion basada en los habitos registrados.
+- Eliminacion de mediciones de salud ficticias.
+- Adaptacion de las pantallas al area segura del dispositivo.
+- Version PATCH por correccion de funcionalidades existentes.
+- Issue relacionado: [#40](https://github.com/itsvaleriaalvarez/habitup/issues/40).
+
+
 ## [1.3.1] - 2026-12-10
 ### Mejorado
 - Incorporación de etiquetas y roles de accesibilidad en los elementos interactivos.

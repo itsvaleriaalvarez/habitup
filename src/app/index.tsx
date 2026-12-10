@@ -27,6 +27,7 @@ import {
   saveHabits
 } from '../storage/habits';
 
+import { emptyProgress, loadProgress } from '../storage/progress';
 const BLUE = '#0047D5';
 const RED = '#D93025';
 
@@ -38,6 +39,7 @@ export default function HomeScreen() {
   const [habitToDelete, setHabitToDelete] = useState<Habit | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [storageLoaded, setStorageLoaded] = useState(false);
+  const [progress, setProgress] = useState(emptyProgress);
 
  const [loadedDate, setLoadedDate] = useState('');
 
@@ -76,6 +78,21 @@ useEffect(() => {
   if (storageLoaded && loadedDate === getLocalDate()) {
     saveHabits(habits);
   }
+}, [habits, storageLoaded, loadedDate]);
+useEffect(() => {
+  if (!storageLoaded || loadedDate !== getLocalDate()) return;
+
+  let active = true;
+
+  loadProgress(habits).then((data) => {
+    if (active) {
+      setProgress(data);
+    }
+  });
+
+  return () => {
+    active = false;
+  };
 }, [habits, storageLoaded, loadedDate]);
   const openAddModal = () => {
     setSelectedHabit(null);
@@ -157,8 +174,8 @@ useEffect(() => {
         showsVerticalScrollIndicator={false}
       >
         <HomeHeader />
-        <ProgressCard />
-        <WeeklyStats />
+      <ProgressCard percentage={progress.percentage} />
+       <WeeklyStats progress={progress} />
 
         <View style={styles.section}>
           <View style={styles.heading}>

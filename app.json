@@ -4,7 +4,7 @@
     "name": "HabitUp",
     "slug": "habitup",
     "owner": "habitup-catoucb",
-    "version": "1.3.1",
+"version": "1.3.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "habitup",
@@ -14,7 +14,7 @@
     },
     "android": {
       "package": "com.equipo.habitup",
-      "versionCode": 6,
+"versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -38,10 +38,10 @@
         }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    },
+   "experiments": {
+  "typedRoutes": true,
+  "reactCompiler": true
+},
     "extra": {
       "router": {},
       "eas": {

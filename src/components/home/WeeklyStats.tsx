@@ -1,17 +1,38 @@
-
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { weeklyStats } from '../../constants/homeData';
+import { emptyProgress, ProgressData } from '../../storage/progress';
 
 const BLUE = '#0047D5';
 
-export default function WeeklyStats() {
+export default function WeeklyStats({
+  progress = emptyProgress,
+}: {
+  progress?: ProgressData;
+}) {
+  const weeklyStats = [
+    {
+      icon: 'checkmark-circle-outline' as const,
+      number: progress.completedHabits,
+      label: 'Completados',
+    },
+    {
+      icon: 'list-outline' as const,
+      number: progress.totalHabits,
+      label: 'Registrados',
+    },
+    {
+      icon: 'calendar-outline' as const,
+      number: progress.activeDays,
+      label: 'Días activos',
+    },
+  ];
+
   return (
     <View style={styles.container}>
       <View style={styles.heading}>
-        <Text style={styles.title}>Esta semana</Text>
+        <Text style={styles.title}>Últimos 7 días</Text>
 
         <Link
           href="/health-report"
