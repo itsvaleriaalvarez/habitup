@@ -1,26 +1,50 @@
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import BottomNavigation from '../components/BottomNavigation';
 import { GoalGrid } from '../components/GoalGrid';
 import { HeartRateCard } from '../components/HeartRateCard';
 import { MetricCards } from '../components/MetricCards';
+import { emptyProgress, loadProgress } from '../storage/progress';
 
 export default function ProgressScreen() {
+  const [progress, setProgress] = useState(emptyProgress);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+
+      loadProgress().then(data => {
+        if (active) {
+          setProgress(data);
+        }
+      });
+
+      return () => {
+        active = false;
+      };
+    }, [])
+  );
+
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.pageTitle}>Progreso</Text>
-        <GoalGrid />
+
+        <GoalGrid days={progress.days} />
+
         <HeartRateCard />
         <MetricCards />
       </ScrollView>
 
       <BottomNavigation />
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -34,7 +58,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 24,
-    paddingTop: 60,
+    paddingTop: 16,
     paddingBottom: 24,
   },
   pageTitle: {

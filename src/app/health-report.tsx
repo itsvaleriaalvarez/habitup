@@ -1,6 +1,6 @@
-
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -13,6 +13,7 @@ import BottomNavigation from '../components/BottomNavigation';
 import { GoalGrid } from '../components/GoalGrid';
 import { HeartRateCard } from '../components/HeartRateCard';
 import { MetricCards } from '../components/MetricCards';
+import { emptyProgress, loadPeriodProgress, loadProgress } from '../storage/progress';
 
 export default function HealthReportScreen() {
   const router = useRouter();
@@ -34,7 +35,28 @@ export default function HealthReportScreen() {
         ? 'Estadísticas mensuales'
         : 'Resumen de actividad';
 
-  const score = period === 'Semana' ? '85%' : period === 'Mes' ? '78%' : '85%';
+  const [progress, setProgress] = useState(emptyProgress);
+const [score, setScore] = useState('0%');
+
+useFocusEffect(
+  useCallback(() => {
+    let active = true;
+
+    Promise.all([
+      loadProgress(),
+      loadPeriodProgress(period === 'Mes' ? 'Mes' : 'Semana'),
+    ]).then(([general, selected]) => {
+      if (active) {
+        setProgress(general);
+        setScore(selected.percentage + '%');
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [period])
+);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -64,7 +86,7 @@ export default function HealthReportScreen() {
 
         <View style={styles.scoreCard}>
           <View style={styles.scoreInfo}>
-            <Text style={styles.scoreLabel}>Tu bienestar</Text>
+            <Text style={styles.scoreLabel}>Cumplimiento de hábitos</Text>
             <Text style={styles.score}>{score}</Text>
             <Text style={styles.scoreDescription}>
               ¡Vas por buen camino!
@@ -93,7 +115,7 @@ export default function HealthReportScreen() {
         <HeartRateCard />
 
         <View style={styles.goalCard}>
-          <GoalGrid />
+        <GoalGrid days={progress.days} />
         </View>
 
         <Pressable

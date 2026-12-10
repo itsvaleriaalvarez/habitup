@@ -1,16 +1,19 @@
-
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 
-const BLUE = '#0047D5';
 const GREEN = '#55F542';
 const WHITE = '#FFFFFF';
 
-export default function ProgressCard() {
+export default function ProgressCard({
+  percentage = 0,
+}: {
+  percentage?: number;
+}) {
   const router = useRouter();
+  const circumference = 2 * Math.PI * 39;
 
   return (
     <LinearGradient
@@ -21,19 +24,27 @@ export default function ProgressCard() {
     >
       <View style={styles.content}>
         <Text style={styles.label}>TU PROGRESO</Text>
-        <Text style={styles.title}>¡Sigue así!</Text>
+
+        <Text style={styles.title}>
+          {percentage === 100
+            ? '¡Excelente!'
+            : '¡Sigue así!'}
+        </Text>
 
         <Text style={styles.description}>
-          Ya completaste el 70% de tus objetivos esta semana
+          Completaste el {percentage}% de tus objetivos en los últimos 7 días
         </Text>
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Ver progreso semanal: 70 por ciento de objetivos completados"
+          accessibilityLabel={'Ver progreso semanal: ' + percentage + ' por ciento de objetivos completados'}
           style={styles.button}
           onPress={() => router.push('/progress' as never)}
         >
-          <Text style={styles.buttonText}>Ver progreso</Text>
+          <Text style={styles.buttonText}>
+            Ver progreso
+          </Text>
+
           <Ionicons
             name="arrow-forward"
             size={15}
@@ -48,7 +59,11 @@ export default function ProgressCard() {
         accessible
         accessibilityRole="progressbar"
         accessibilityLabel="Progreso semanal"
-        accessibilityValue={{ min: 0, max: 100, now: 70 }}
+        accessibilityValue={{
+          min: 0,
+          max: 100,
+          now: percentage,
+        }}
       >
         <Svg
           width={100}
@@ -64,17 +79,31 @@ export default function ProgressCard() {
             strokeWidth="4"
             fill="none"
           />
-          <Path
-            d="M 50 11 A 39 39 0 1 1 12.9 62.1"
-            stroke={GREEN}
-            strokeWidth="4"
-            strokeLinecap="round"
-            fill="none"
-          />
+
+          {percentage > 0 && (
+            <Circle
+              cx="50"
+              cy="50"
+              r="39"
+              stroke={GREEN}
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+              strokeDasharray={[circumference, circumference]}
+              strokeDashoffset={
+                circumference * (1 - percentage / 100)
+              }
+              rotation={-90}
+              originX={50}
+              originY={50}
+            />
+          )}
         </Svg>
 
         <View style={styles.percentageContainer}>
-          <Text style={styles.percentage}>70%</Text>
+          <Text style={styles.percentage}>
+            {percentage}%
+          </Text>
         </View>
       </View>
     </LinearGradient>

@@ -4,47 +4,47 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export const MetricCards: React.FC = () => {
-  const sleepBars = [12, 28, 16, 32, 20, 36, 18, 24];
+  const sleepBars: number[] = [];
 
   return (
     <View style={styles.grid}>
       <View
         style={[styles.card, { backgroundColor: '#8CAEEB' }]}
         accessible
-        accessibilityLabel="Calorías activas: 670 calorías"
+        accessibilityLabel="Sin datos disponibles"
       >
         <Text style={styles.cardTitle}>Calorías activas</Text>
         <View style={styles.pillContainer}>
-          <Text style={styles.pillText}>670 Cal</Text>
+          <Text style={styles.pillText}>Sin datos</Text>
         </View>
       </View>
 
       <View
         style={[styles.card, { backgroundColor: '#E29DF5' }]}
         accessible
-        accessibilityLabel="Pasos: 999 de 2000"
+        accessibilityLabel="Sin datos disponibles"
       >
         <View style={styles.iconRow}>
           <Ionicons name="footsteps" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Pasos</Text>
         </View>
         <View style={styles.progressTrack} accessible={false}>
-          <View style={[styles.progressFill, { width: '50%' }]} />
+          <View style={[styles.progressFill, { width: '0%' }]} />
         </View>
-        <Text style={styles.stepsValue}>999/2000</Text>
+        <Text style={styles.stepsValue}>Sin datos</Text>
       </View>
 
       <View
         style={[styles.card, { backgroundColor: '#9E68ED' }]}
         accessible
-        accessibilityLabel="Sueño. Gráfica de horas de descanso"
+        accessibilityLabel="Sin datos disponibles"
       >
         <View style={styles.iconRow}>
           <Ionicons name="moon" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Sueño</Text>
         </View>
         <View style={styles.sleepBarsRow} accessible={false}>
-          {sleepBars.map((h, i) => (
+          <Text>Sin datos</Text>{sleepBars.map((h, i) => (
             <View key={i} style={[styles.sleepBar, { height: h }]} />
           ))}
         </View>
@@ -53,14 +53,14 @@ export const MetricCards: React.FC = () => {
       <View
         style={[styles.card, { backgroundColor: '#71C4F8' }]}
         accessible
-        accessibilityLabel="Agua: 6 de 8 vasos"
+        accessibilityLabel="Sin datos disponibles"
       >
         <View style={styles.iconRow}>
           <Ionicons name="water" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Agua</Text>
         </View>
         <View style={styles.waterBox}>
-          <Text style={styles.waterText}>6/8 vasos</Text>
+          <Text style={styles.waterText}>Sin datos</Text>
         </View>
       </View>
     </View>

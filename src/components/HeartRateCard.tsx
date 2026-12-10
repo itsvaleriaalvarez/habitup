@@ -4,13 +4,13 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export const HeartRateCard: React.FC = () => {
-  const waveHeights = [10, 18, 12, 26, 8, 36, 14, 30, 12, 24, 18, 10, 22, 14, 18];
+  const waveHeights: number[] = [];
 
   return (
     <View
       style={styles.cardContainer}
       accessible
-      accessibilityLabel="Frecuencia cardiaca: 79 latidos por minuto"
+      accessibilityLabel="Sin datos disponibles"
     >
       <View style={styles.header}>
         <Ionicons name="pulse" size={20} color="#FFFFFF" accessible={false} />
@@ -25,7 +25,7 @@ export const HeartRateCard: React.FC = () => {
         </View>
       </View>
 
-      <Text style={styles.metricValue}>79 BPM</Text>
+      <Text style={styles.metricValue}>Sin datos</Text>
     </View>
   );
 };
