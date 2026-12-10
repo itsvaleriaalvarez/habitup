@@ -22,8 +22,9 @@ import WeeklyStats from '../components/home/WeeklyStats';
 
 import {
   Habit,
+  getLocalDate,
   loadHabits,
-  saveHabits,
+  saveHabits
 } from '../storage/habits';
 
 const BLUE = '#0047D5';
@@ -38,27 +39,44 @@ export default function HomeScreen() {
   const [modalVisible, setModalVisible] = useState(false);
   const [storageLoaded, setStorageLoaded] = useState(false);
 
-  useEffect(() => {
-    let active = true;
+ const [loadedDate, setLoadedDate] = useState('');
 
-    loadHabits().then((savedHabits) => {
-      if (active) {
-        setHabits(savedHabits);
-        setStorageLoaded(true);
-      }
-    });
+useEffect(() => {
+  let active = true;
+  let currentDate = '';
 
-    return () => {
-      active = false;
-    };
-  }, []);
+  const refreshHabits = async () => {
+    const today = getLocalDate();
 
-  useEffect(() => {
-    if (storageLoaded) {
-      saveHabits(habits);
+    if (today === currentDate) return;
+
+    currentDate = today;
+    setStorageLoaded(false);
+
+    const savedHabits = await loadHabits();
+
+    if (active && currentDate === today) {
+      setHabits(savedHabits);
+      setLoadedDate(today);
+      setStorageLoaded(true);
     }
-  }, [habits, storageLoaded]);
+  };
 
+  refreshHabits();
+
+  const interval = setInterval(refreshHabits, 1000);
+
+  return () => {
+    active = false;
+    clearInterval(interval);
+  };
+}, []);
+
+useEffect(() => {
+  if (storageLoaded && loadedDate === getLocalDate()) {
+    saveHabits(habits);
+  }
+}, [habits, storageLoaded, loadedDate]);
   const openAddModal = () => {
     setSelectedHabit(null);
     setModalVisible(true);
