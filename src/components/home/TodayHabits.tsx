@@ -49,6 +49,7 @@ export default function TodayHabits({
                 },
                 !habit.completed && styles.whiteDot,
               ]}
+              accessible={false}
             />
           </Pressable>
 
@@ -60,19 +61,29 @@ export default function TodayHabits({
           <Pressable
             onPress={() => onEdit(habit)}
             style={styles.actionButton}
-            hitSlop={8}
+            accessibilityRole="button"
             accessibilityLabel={`Editar ${habit.title}`}
           >
-            <Ionicons name="pencil-outline" size={17} color={BLUE} />
+            <Ionicons
+              name="pencil-outline"
+              size={17}
+              color={BLUE}
+              accessible={false}
+            />
           </Pressable>
 
           <Pressable
             onPress={() => onDelete?.(habit)}
             style={styles.actionButton}
-            hitSlop={8}
+            accessibilityRole="button"
             accessibilityLabel={`Eliminar ${habit.title}`}
           >
-            <Ionicons name="trash-outline" size={18} color={RED} />
+            <Ionicons
+              name="trash-outline"
+              size={18}
+              color={RED}
+              accessible={false}
+            />
           </Pressable>
         </LinearGradient>
       ))}
@@ -88,17 +99,17 @@ const styles = StyleSheet.create({
   habitCard: {
     minHeight: 65,
     borderRadius: 16,
-    paddingHorizontal: 17,
-    paddingVertical: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
   },
   dotButton: {
-    width: 28,
-    height: 32,
+    width: 48,
+    height: 48,
     justifyContent: 'center',
-    alignItems: 'flex-start',
-    marginRight: 5,
+    alignItems: 'center',
+    marginRight: 2,
   },
   statusDot: {
     width: 14,
@@ -111,19 +122,26 @@ const styles = StyleSheet.create({
   },
   info: {
     flex: 1,
+    flexShrink: 1,
+    paddingVertical: 4,
   },
   title: {
     color: BLUE,
     fontSize: 14,
     fontWeight: '800',
+    flexShrink: 1,
   },
   subtitle: {
     color: BLUE,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 3,
+    flexShrink: 1,
   },
   actionButton: {
-    padding: 5,
-    marginLeft: 5,
+    minWidth: 48,
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 2,
   },
 });

@@ -10,7 +10,7 @@ export default function HomeHeader() {
 
   return (
     <View style={styles.container}>
-      <View>
+      <View style={styles.greetingContainer}>
         <Text style={styles.greeting}>BUENOS DÍAS</Text>
         <Text style={styles.name}>GENE!</Text>
       </View>
@@ -21,7 +21,12 @@ export default function HomeHeader() {
         accessibilityRole="button"
         accessibilityLabel="Abrir perfil"
       >
-        <Ionicons name="person" size={27} color="#FFFFFF" />
+        <Ionicons
+          name="person"
+          size={27}
+          color="#FFFFFF"
+          accessible={false}
+        />
       </Pressable>
     </View>
   );
@@ -33,6 +38,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 20,
+    flexWrap: 'wrap',
+  },
+  greetingContainer: {
+    flexShrink: 1,
   },
   greeting: {
     fontSize: 13,
@@ -49,6 +58,8 @@ const styles = StyleSheet.create({
   avatar: {
     width: 48,
     height: 48,
+    minWidth: 48,
+    minHeight: 48,
     borderRadius: 24,
     backgroundColor: BLUE,
     alignItems: 'center',

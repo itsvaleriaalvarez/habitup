@@ -1,3 +1,4 @@
+
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -16,7 +17,10 @@ export default function TodayRoutine() {
       end={{ x: 0, y: 1 }}
       style={styles.card}
     >
-      <View style={styles.imagePlaceholder}>
+      <View
+        style={styles.imagePlaceholder}
+        accessible={false}
+      >
         <Ionicons name="barbell" size={42} color={BLUE} />
       </View>
 
@@ -34,12 +38,17 @@ export default function TodayRoutine() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Comenzar rutina"
+          accessibilityLabel="Comenzar rutina Full Body"
           style={styles.button}
           onPress={() => router.push('/routines' as never)}
         >
           <Text style={styles.buttonText}>Comenzar</Text>
-          <Ionicons name="arrow-forward" size={15} color={WHITE} />
+          <Ionicons
+            name="arrow-forward"
+            size={15}
+            color={WHITE}
+            accessible={false}
+          />
         </Pressable>
       </View>
     </LinearGradient>
@@ -69,7 +78,7 @@ const styles = StyleSheet.create({
   },
   category: {
     color: BLUE,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
   },
@@ -82,31 +91,36 @@ const styles = StyleSheet.create({
   details: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 5,
     marginTop: 8,
   },
   detailText: {
     color: BLUE,
-    fontSize: 10,
+    fontSize: 12,
   },
   separator: {
     color: BLUE,
     marginHorizontal: 2,
+    fontSize: 12,
   },
   button: {
+    minWidth: 48,
+    minHeight: 48,
     backgroundColor: '#B45309',
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'flex-start',
     gap: 7,
     marginTop: 12,
   },
   buttonText: {
     color: WHITE,
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: '800',
   },
 });

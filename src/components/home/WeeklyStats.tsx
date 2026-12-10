@@ -12,11 +12,15 @@ export default function WeeklyStats() {
     <View style={styles.container}>
       <View style={styles.heading}>
         <Text style={styles.title}>Esta semana</Text>
-        <Link href="/health-report">
-        <Text style={styles.link}>Ver todo</Text>
-        </Link>
-        
 
+        <Link
+          href="/health-report"
+          accessibilityRole="link"
+          accessibilityLabel="Ver todo el informe de salud"
+          style={styles.linkButton}
+        >
+          <Text style={styles.link}>Ver todo</Text>
+        </Link>
       </View>
 
       <View style={styles.cards}>
@@ -28,7 +32,12 @@ export default function WeeklyStats() {
             end={{ x: 0, y: 1 }}
             style={styles.card}
           >
-            <Ionicons name={stat.icon} size={23} color={BLUE} />
+            <Ionicons
+              name={stat.icon}
+              size={23}
+              color={BLUE}
+              accessible={false}
+            />
             <Text style={styles.number}>{stat.number}</Text>
             <Text style={styles.label}>{stat.label}</Text>
           </LinearGradient>
@@ -47,11 +56,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 13,
+    minHeight: 48,
+    flexWrap: 'wrap',
   },
   title: {
     fontSize: 19,
     fontWeight: '900',
     color: BLUE,
+    flexShrink: 1,
+  },
+  linkButton: {
+    minWidth: 48,
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: 8,
   },
   link: {
     color: BLUE,
@@ -60,10 +78,12 @@ const styles = StyleSheet.create({
   },
   cards: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
   card: {
     flex: 1,
+    minWidth: 90,
     minHeight: 112,
     borderRadius: 17,
     paddingVertical: 13,
@@ -76,12 +96,14 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: '900',
     marginTop: 5,
+    textAlign: 'center',
   },
   label: {
     color: BLUE,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
     marginTop: 3,
+    flexShrink: 1,
   },
 });

@@ -1,9 +1,14 @@
+
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { theme } from './routineTheme';
 
 type IconName = 'home-outline' | 'body-outline' | 'stats-chart-outline' | 'person-outline';
-type Props = { onCreate: () => void; onNavigate: (screen: string) => void };
+
+type Props = {
+  onCreate: () => void;
+  onNavigate: (screen: string) => void;
+};
 
 const tabs: { id: string; icon: IconName; label: string }[] = [
   { id: 'home', icon: 'home-outline', label: 'Inicio' },
@@ -19,9 +24,17 @@ export default function RoutineBottomNav({ onCreate, onNavigate }: Props) {
       onPress={() => onNavigate(tab.id)}
       accessibilityRole="button"
       accessibilityLabel={tab.label}
-      style={({ pressed }) => [styles.tab, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.tab,
+        pressed && styles.pressed,
+      ]}
     >
-      <Ionicons name={tab.icon} size={theme.text.title} color="#FFFFFF" />
+      <Ionicons
+        name={tab.icon}
+        size={theme.text.title}
+        color="#FFFFFF"
+        accessible={false}
+      />
     </Pressable>
   );
 
@@ -30,9 +43,23 @@ export default function RoutineBottomNav({ onCreate, onNavigate }: Props) {
       <View style={styles.bar}>
         {renderTab(tabs[0])}
         {renderTab(tabs[1])}
-        <Pressable onPress={onCreate} accessibilityRole="button" accessibilityLabel="Crear rutina" style={styles.tab}>
-          <Image source={require('../../assets/images/routines/add-routine.png')} style={styles.plus} />
+
+        <Pressable
+          onPress={onCreate}
+          accessibilityRole="button"
+          accessibilityLabel="Crear rutina"
+          style={({ pressed }) => [
+            styles.tab,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Image
+            source={require('../../assets/images/routines/add-routine.png')}
+            accessible={false}
+            style={styles.plus}
+          />
         </Pressable>
+
         {renderTab(tabs[2])}
         {renderTab(tabs[3])}
       </View>
@@ -41,17 +68,34 @@ export default function RoutineBottomNav({ onCreate, onNavigate }: Props) {
 }
 
 const styles = StyleSheet.create({
-  navContainer: { paddingBottom: theme.layout.navigationBottomGap, backgroundColor: theme.colors.background },
+  navContainer: {
+    paddingBottom: theme.layout.navigationBottomGap,
+    backgroundColor: theme.colors.background,
+  },
   bar: {
     flexDirection: 'row',
     backgroundColor: theme.colors.navigation,
     borderRadius: theme.radius.full,
     alignItems: 'center',
     justifyContent: 'space-around',
+    minHeight: 48,
     height: theme.layout.navigationHeight,
     overflow: 'visible',
   },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', height: '100%' },
-  plus: { width: theme.layout.plusSize, height: theme.layout.plusSize, marginTop: -theme.spacing.md },
-  pressed: { opacity: 0.6 },
+  tab: {
+    flex: 1,
+    minWidth: 48,
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+  },
+  plus: {
+    width: theme.layout.plusSize,
+    height: theme.layout.plusSize,
+    marginTop: -theme.spacing.md,
+  },
+  pressed: {
+    opacity: 0.6,
+  },
 });

@@ -44,10 +44,18 @@ export default function HealthReportScreen() {
       >
         <View style={styles.header}>
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Volver a la pantalla anterior"
+            hitSlop={4}
             style={styles.backButton}
             onPress={() => router.back()}
           >
-            <Ionicons name="arrow-back" size={23} color="#0047D5" />
+            <Ionicons
+              name="arrow-back"
+              size={23}
+              color="#0047D5"
+              accessible={false}
+            />
           </Pressable>
 
           <Text style={styles.title}>Informe de salud</Text>
@@ -55,14 +63,19 @@ export default function HealthReportScreen() {
         </View>
 
         <View style={styles.scoreCard}>
-          <View>
+          <View style={styles.scoreInfo}>
             <Text style={styles.scoreLabel}>Tu bienestar</Text>
             <Text style={styles.score}>{score}</Text>
             <Text style={styles.scoreDescription}>
               ¡Vas por buen camino!
             </Text>
           </View>
-          <Ionicons name="heart-circle" size={64} color="#FFFFFF" />
+          <Ionicons
+            name="heart-circle"
+            size={64}
+            color="#FFFFFF"
+            accessible={false}
+          />
         </View>
 
         <View style={styles.sectionHeader}>
@@ -84,6 +97,9 @@ export default function HealthReportScreen() {
         </View>
 
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Ver evolución de hábitos"
+          accessibilityHint="Abre el progreso y la evolución de tus hábitos"
           style={styles.detailButton}
           onPress={() =>
             router.push({
@@ -94,7 +110,7 @@ export default function HealthReportScreen() {
             })
           }
         >
-          <View>
+          <View style={styles.detailInfo}>
             <Text style={styles.detailButtonText}>
               Ver evolución de hábitos
             </Text>
@@ -106,6 +122,7 @@ export default function HealthReportScreen() {
             name="arrow-forward-circle"
             size={28}
             color="#FFFFFF"
+            accessible={false}
           />
         </Pressable>
       </ScrollView>
@@ -129,18 +146,24 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   backButton: {
+    minWidth: 48,
+    minHeight: 48,
     marginBottom: 12,
     alignSelf: 'flex-start',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
   },
   title: {
     color: '#0047D5',
     fontSize: 26,
     fontWeight: '800',
+    flexShrink: 1,
   },
   subtitle: {
     color: '#7A7468',
     fontSize: 13,
     marginTop: 6,
+    flexShrink: 1,
   },
   scoreCard: {
     backgroundColor: '#0047D5',
@@ -149,12 +172,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 12,
     marginBottom: 26,
+  },
+  scoreInfo: {
+    flex: 1,
+    minWidth: 120,
   },
   scoreLabel: {
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
+    flexShrink: 1,
   },
   score: {
     color: '#FFFFFF',
@@ -166,6 +196,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 12,
     marginTop: 3,
+    flexShrink: 1,
   },
   sectionHeader: {
     marginBottom: 14,
@@ -174,11 +205,13 @@ const styles = StyleSheet.create({
     color: '#0047D5',
     fontSize: 17,
     fontWeight: '700',
+    flexShrink: 1,
   },
   sectionSubtitle: {
     color: '#7A7468',
     fontSize: 12,
     marginTop: 4,
+    flexShrink: 1,
   },
   goalCard: {
     marginTop: 10,
@@ -187,23 +220,30 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   detailButton: {
+    minHeight: 48,
     backgroundColor: '#F18701',
     borderRadius: 16,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 10,
     marginTop: 12,
     marginBottom: 20,
+  },
+  detailInfo: {
+    flex: 1,
   },
   detailButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
+    flexShrink: 1,
   },
   detailSubtitle: {
     color: '#FFFFFF',
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
+    flexShrink: 1,
   },
 });

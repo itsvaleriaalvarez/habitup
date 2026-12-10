@@ -222,7 +222,7 @@ export default function Routines() {
           <RoutineHeader />
 
           <View style={styles.reminderCard}>
-            <View style={{ flex: 1 }}>
+            <View style={styles.reminderInfo}>
               <Text style={styles.reminderTitle}>
                 Recordatorio diario
               </Text>
@@ -237,6 +237,10 @@ export default function Routines() {
             </View>
 
             <Switch
+              accessibilityRole="switch"
+              accessibilityLabel="Activar o desactivar recordatorio diario"
+              accessibilityHint="Programa un aviso diario a las nueve de la mañana"
+              accessibilityState={{ checked: reminderEnabled }}
               value={reminderEnabled}
               onValueChange={toggleReminder}
               trackColor={{
@@ -277,10 +281,17 @@ export default function Routines() {
       >
         <SafeAreaView style={styles.modalScreen}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>{modalTitle}</Text>
+            <Text
+              accessibilityRole="header"
+              style={styles.modalTitle}
+            >
+              {modalTitle}
+            </Text>
 
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel="Cerrar ventana"
+              style={styles.closeButton}
               onPress={() => setModal(null)}
             >
               <Text style={styles.close}>Cerrar</Text>
@@ -298,6 +309,8 @@ export default function Routines() {
                 </Text>
 
                 <TextInput
+                  accessibilityLabel="Nombre de tu nueva rutina"
+                  accessibilityHint="Escribe el nombre que tendrá tu rutina"
                   placeholder="Ej. Entrenamiento de piernas"
                   placeholderTextColor={theme.colors.textMuted}
                   value={routineName}
@@ -337,8 +350,10 @@ export default function Routines() {
               selectedSection.items.map((item) => (
                 <Pressable
                   key={item.id}
-                  onPress={() => openRoutine(item.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Abrir ${item.title}`}
                   style={styles.listRow}
+                  onPress={() => openRoutine(item.id)}
                 >
                   <Text style={styles.body}>{item.title}</Text>
                 </Pressable>
@@ -399,15 +414,20 @@ const styles = StyleSheet.create({
     marginTop: theme.spacing.md,
     gap: 12,
   },
+  reminderInfo: {
+    flex: 1,
+  },
   reminderTitle: {
     fontSize: 17,
     fontWeight: '700',
     color: theme.colors.primary,
+    flexShrink: 1,
   },
   reminderText: {
     fontSize: 14,
     lineHeight: 20,
     color: theme.colors.textMuted,
+    flexShrink: 1,
   },
   actions: {
     marginTop: theme.layout.headerToActions,
@@ -425,18 +445,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
   },
   modalTitle: {
     fontSize: 24,
     fontWeight: '700',
     color: theme.colors.primary,
     flex: 1,
+    flexShrink: 1,
+  },
+  closeButton: {
+    minWidth: 48,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: theme.spacing.sm,
   },
   close: {
     fontSize: 15,
     fontWeight: '600',
     color: theme.colors.primary,
-    padding: theme.spacing.sm,
   },
   modalContent: {
     gap: theme.spacing.lg,
@@ -449,18 +478,23 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
     color: theme.colors.text,
+    flexShrink: 1,
   },
   muted: {
     fontSize: 14,
     lineHeight: 20,
     color: theme.colors.textMuted,
+    flexShrink: 1,
   },
   listRow: {
+    minHeight: 48,
+    justifyContent: 'center',
     padding: theme.spacing.md,
     borderRadius: theme.radius.md,
     backgroundColor: theme.colors.primarySoft,
   },
   input: {
+    minHeight: 48,
     borderWidth: theme.spacing.xs / 2,
     borderColor: theme.colors.border,
     borderRadius: theme.radius.md,

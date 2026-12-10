@@ -16,15 +16,23 @@ export default function ProfileHeader() {
           Alert.alert('Foto de perfil', 'Aquí podrás cambiar tu foto.')
         }
         accessibilityRole="button"
+        accessibilityLabel="Cambiar foto de perfil"
       >
-        <Ionicons name="person-outline" size={55} color="#FFFFFF" />
+        <Ionicons
+          name="person-outline"
+          size={55}
+          color="#FFFFFF"
+          accessible={false}
+        />
       </Pressable>
 
       <Pressable
+        style={styles.editButton}
         onPress={() =>
           Alert.alert('Editar perfil', 'Aquí podrás editar tu perfil.')
         }
         accessibilityRole="button"
+        accessibilityLabel="Editar perfil"
       >
         <Text style={styles.edit}>EDITAR</Text>
       </Pressable>
@@ -52,12 +60,17 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: 0,
   },
+  editButton: {
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 5,
+  },
   edit: {
     color: BLUE,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '500',
     letterSpacing: 0.5,
     textAlign: 'center',
-    marginTop: 13,
   },
 });
