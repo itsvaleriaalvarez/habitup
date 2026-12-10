@@ -1,3 +1,4 @@
+
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -28,17 +29,33 @@ export default function ProgressCard() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Ver progreso"
+          accessibilityLabel="Ver progreso semanal: 70 por ciento de objetivos completados"
           style={styles.button}
           onPress={() => router.push('/progress' as never)}
         >
           <Text style={styles.buttonText}>Ver progreso</Text>
-          <Ionicons name="arrow-forward" size={15} color={WHITE} />
+          <Ionicons
+            name="arrow-forward"
+            size={15}
+            color={WHITE}
+            accessible={false}
+          />
         </Pressable>
       </View>
 
-      <View style={styles.progress}>
-        <Svg width={100} height={100} viewBox="0 0 100 100">
+      <View
+        style={styles.progress}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="Progreso semanal"
+        accessibilityValue={{ min: 0, max: 100, now: 70 }}
+      >
+        <Svg
+          width={100}
+          height={100}
+          viewBox="0 0 100 100"
+          accessible={false}
+        >
           <Circle
             cx="50"
             cy="50"
@@ -80,7 +97,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: WHITE,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     letterSpacing: 1,
   },
@@ -93,24 +110,28 @@ const styles = StyleSheet.create({
   description: {
     color: WHITE,
     fontSize: 12,
-    lineHeight: 16,
+    lineHeight: 18,
     marginTop: 5,
     maxWidth: 195,
+    flexShrink: 1,
   },
   button: {
+    minWidth: 48,
+    minHeight: 48,
     backgroundColor: '#B45309',
     borderRadius: 20,
     paddingHorizontal: 13,
     paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'flex-start',
     gap: 7,
     marginTop: 10,
   },
   buttonText: {
     color: WHITE,
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: '700',
   },
   progress: {

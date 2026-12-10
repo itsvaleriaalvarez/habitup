@@ -1,50 +1,62 @@
+
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export const MetricCards: React.FC = () => {
-  // Patron de barras para la gráfica de sueño
   const sleepBars = [12, 28, 16, 32, 20, 36, 18, 24];
 
   return (
     <View style={styles.grid}>
-      {/* 1. Calorías Activas */}
-      <View style={[styles.card, { backgroundColor: '#8CAEEB' }]}>
-        <Text style={styles.cardTitle}>Calorias activas</Text>
+      <View
+        style={[styles.card, { backgroundColor: '#8CAEEB' }]}
+        accessible
+        accessibilityLabel="Calorías activas: 670 calorías"
+      >
+        <Text style={styles.cardTitle}>Calorías activas</Text>
         <View style={styles.pillContainer}>
           <Text style={styles.pillText}>670 Cal</Text>
         </View>
       </View>
 
-      {/* 2. Pasos */}
-      <View style={[styles.card, { backgroundColor: '#E29DF5' }]}>
+      <View
+        style={[styles.card, { backgroundColor: '#E29DF5' }]}
+        accessible
+        accessibilityLabel="Pasos: 999 de 2000"
+      >
         <View style={styles.iconRow}>
-          <Ionicons name="footsteps" size={18} color="#FFFFFF" />
+          <Ionicons name="footsteps" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Pasos</Text>
         </View>
-        <View style={styles.progressTrack}>
+        <View style={styles.progressTrack} accessible={false}>
           <View style={[styles.progressFill, { width: '50%' }]} />
         </View>
         <Text style={styles.stepsValue}>999/2000</Text>
       </View>
 
-      {/* 3. Sueño (Mejorado) */}
-      <View style={[styles.card, { backgroundColor: '#9E68ED' }]}>
+      <View
+        style={[styles.card, { backgroundColor: '#9E68ED' }]}
+        accessible
+        accessibilityLabel="Sueño. Gráfica de horas de descanso"
+      >
         <View style={styles.iconRow}>
-          <Ionicons name="moon" size={18} color="#FFFFFF" />
+          <Ionicons name="moon" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Sueño</Text>
         </View>
-        <View style={styles.sleepBarsRow}>
+        <View style={styles.sleepBarsRow} accessible={false}>
           {sleepBars.map((h, i) => (
             <View key={i} style={[styles.sleepBar, { height: h }]} />
           ))}
         </View>
       </View>
 
-      {/* 4. Agua */}
-      <View style={[styles.card, { backgroundColor: '#71C4F8' }]}>
+      <View
+        style={[styles.card, { backgroundColor: '#71C4F8' }]}
+        accessible
+        accessibilityLabel="Agua: 6 de 8 vasos"
+      >
         <View style={styles.iconRow}>
-          <Ionicons name="water" size={18} color="#FFFFFF" />
+          <Ionicons name="water" size={18} color="#FFFFFF" accessible={false} />
           <Text style={styles.cardTitle}>Agua</Text>
         </View>
         <View style={styles.waterBox}>
@@ -64,20 +76,24 @@ const styles = StyleSheet.create({
   },
   card: {
     width: '47%',
-    height: 135,
+    minHeight: 135,
     borderRadius: 22,
     padding: 16,
     justifyContent: 'space-between',
+    flexGrow: 1,
+    flexShrink: 1,
   },
   cardTitle: {
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
+    flexShrink: 1,
   },
   iconRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+    flexWrap: 'wrap',
   },
   pillContainer: {
     backgroundColor: '#FFFFFF',

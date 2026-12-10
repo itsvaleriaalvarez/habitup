@@ -3,12 +3,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-    Pressable,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 import BottomNavigation from '../components/BottomNavigation';
 
@@ -60,8 +60,15 @@ export default function HabitEvolutionScreen() {
         <Pressable
           style={styles.backButton}
           onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Volver a la pantalla anterior"
         >
-          <Ionicons name="arrow-back" size={23} color="#0047D5" />
+          <Ionicons
+            name="arrow-back"
+            size={23}
+            color="#0047D5"
+            accessible={false}
+          />
         </Pressable>
 
         <View style={styles.header}>
@@ -80,6 +87,9 @@ export default function HabitEvolutionScreen() {
                 period === item && styles.periodActive,
               ]}
               onPress={() => setPeriod(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`Mostrar progreso del ${item.toLowerCase()}`}
+              accessibilityState={{ selected: period === item }}
             >
               <Text
                 style={[
@@ -94,7 +104,7 @@ export default function HabitEvolutionScreen() {
         </View>
 
         <View style={styles.summaryCard}>
-          <View>
+          <View style={styles.summaryInfo}>
             <Text style={styles.summaryLabel}>
               Cumplimiento de hábitos
             </Text>
@@ -103,7 +113,12 @@ export default function HabitEvolutionScreen() {
               {completedDays}
             </Text>
           </View>
-          <Ionicons name="trending-up" size={48} color="#FFFFFF" />
+          <Ionicons
+            name="trending-up"
+            size={48}
+            color="#FFFFFF"
+            accessible={false}
+          />
         </View>
 
         <View style={styles.sectionHeader}>
@@ -120,6 +135,7 @@ export default function HabitEvolutionScreen() {
                     name={habit.icon}
                     size={22}
                     color="#0047D5"
+                    accessible={false}
                   />
                 </View>
 
@@ -135,12 +151,23 @@ export default function HabitEvolutionScreen() {
                 </Text>
               </View>
 
-              <View style={styles.progressTrack}>
+              <View
+                style={styles.progressTrack}
+                accessible
+                accessibilityRole="progressbar"
+                accessibilityLabel={`Progreso de ${habit.name}`}
+                accessibilityValue={{
+                  min: 0,
+                  max: 100,
+                  now: Math.round(habit.progress * 100),
+                }}
+              >
                 <View
                   style={[
                     styles.progressFill,
                     { width: `${habit.progress * 100}%` },
                   ]}
+                  accessible={false}
                 />
               </View>
             </View>
@@ -148,7 +175,12 @@ export default function HabitEvolutionScreen() {
         </View>
 
         <View style={styles.tipCard}>
-          <Ionicons name="star" size={24} color="#F18701" />
+          <Ionicons
+            name="star"
+            size={24}
+            color="#F18701"
+            accessible={false}
+          />
           <View style={styles.tipContent}>
             <Text style={styles.tipTitle}>¡Vas por buen camino!</Text>
             <Text style={styles.tipText}>
@@ -175,6 +207,10 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
   },
   backButton: {
+    minWidth: 48,
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'flex-start',
     marginBottom: 12,
   },
@@ -185,11 +221,13 @@ const styles = StyleSheet.create({
     color: '#0047D5',
     fontSize: 26,
     fontWeight: '800',
+    flexShrink: 1,
   },
   subtitle: {
     color: '#7A7468',
     fontSize: 13,
     marginTop: 6,
+    flexShrink: 1,
   },
   periodSelector: {
     flexDirection: 'row',
@@ -200,8 +238,10 @@ const styles = StyleSheet.create({
   },
   periodButton: {
     flex: 1,
+    minHeight: 48,
     paddingVertical: 11,
     alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 13,
   },
   periodActive: {
@@ -223,11 +263,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 26,
+    gap: 10,
+  },
+  summaryInfo: {
+    flex: 1,
+    flexShrink: 1,
   },
   summaryLabel: {
     color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '600',
+    flexShrink: 1,
   },
   summaryValue: {
     color: '#FFFFFF',
@@ -265,6 +311,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 13,
+    gap: 8,
   },
   habitIcon: {
     width: 42,
@@ -276,16 +323,18 @@ const styles = StyleSheet.create({
   },
   habitInfo: {
     flex: 1,
-    marginLeft: 11,
+    marginLeft: 3,
+    flexShrink: 1,
   },
   habitName: {
     color: '#1C1C1C',
     fontSize: 13,
     fontWeight: '700',
+    flexShrink: 1,
   },
   habitCompleted: {
     color: '#7A7468',
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
   },
   habitPercentage: {
@@ -316,6 +365,7 @@ const styles = StyleSheet.create({
   },
   tipContent: {
     flex: 1,
+    flexShrink: 1,
   },
   tipTitle: {
     color: '#0047D5',
@@ -327,5 +377,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 4,
     lineHeight: 18,
+    flexShrink: 1,
   },
 });

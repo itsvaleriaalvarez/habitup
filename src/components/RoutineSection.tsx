@@ -23,7 +23,13 @@ export default function RoutineSection({
       <View style={styles.heading}>
         <Text style={styles.title}>{title}</Text>
 
-        <Pressable onPress={onViewAll} hitSlop={theme.spacing.sm}>
+        <Pressable
+          onPress={onViewAll}
+          accessibilityRole="button"
+          accessibilityLabel={`Ver todas las rutinas de ${title}`}
+          hitSlop={theme.spacing.sm}
+          style={styles.viewAllButton}
+        >
           <Text style={styles.viewAll}>Ver todo</Text>
         </Pressable>
       </View>
@@ -50,12 +56,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 28,
+    minHeight: 48,
+    flexWrap: 'wrap',
   },
   title: {
     fontSize: 20,
     fontWeight: '700',
     color: theme.colors.primary,
+    flexShrink: 1,
+  },
+  viewAllButton: {
+    minWidth: 48,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
   },
   viewAll: {
     fontSize: 14,
@@ -66,5 +81,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'stretch',
+    flexWrap: 'wrap',
+    gap: 8,
   },
 });

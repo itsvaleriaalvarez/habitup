@@ -39,15 +39,17 @@ export default function RoutineCard({ item, selected, onPress }: Props) {
       <ImageBackground
         source={cardGradient}
         resizeMode="stretch"
+        accessible={false}
         style={styles.gradient}
       >
         <Image
           source={item.image}
           resizeMode="cover"
+          accessible={false}
           style={styles.photo}
         />
 
-        <Text numberOfLines={2} style={styles.caption}>
+        <Text style={styles.caption}>
           {item.title}
         </Text>
       </ImageBackground>
@@ -58,6 +60,8 @@ export default function RoutineCard({ item, selected, onPress }: Props) {
 const styles = StyleSheet.create({
   card: {
     width: '27%',
+    minWidth: 48,
+    minHeight: 48,
     height: theme.layout.cardHeight,
     borderColor: theme.colors.cardBorder,
     borderWidth: theme.spacing.xs / 2,
@@ -84,6 +88,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.xs,
     paddingVertical: theme.spacing.xs / 2,
     alignSelf: 'stretch',
+    flexShrink: 1,
   },
   selected: {
     borderColor: theme.colors.primary,

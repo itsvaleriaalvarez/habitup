@@ -27,7 +27,6 @@ import {
 } from '../storage/habits';
 
 const BLUE = '#0047D5';
-const ORANGE = '#B45309';
 const RED = '#D93025';
 
 export default function HomeScreen() {
@@ -152,6 +151,7 @@ export default function HomeScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Ver rutina completa"
+              style={styles.actionButton}
               onPress={() => router.push('/routines' as never)}
             >
               <Text style={styles.action}>Ver rutina</Text>
@@ -193,7 +193,11 @@ export default function HomeScreen() {
         onRequestClose={() => setHabitToDelete(null)}
       >
         <View style={styles.overlay}>
-          <View style={styles.confirmModal}>
+          <View
+            style={styles.confirmModal}
+            accessible
+            accessibilityLabel="Confirmación para eliminar hábito"
+          >
             <Text style={styles.confirmTitle}>
               ¿Deseas eliminar este hábito?
             </Text>
@@ -206,6 +210,7 @@ export default function HomeScreen() {
             <View style={styles.confirmActions}>
               <Pressable
                 accessibilityRole="button"
+                accessibilityLabel="Cancelar eliminación"
                 style={styles.cancelButton}
                 onPress={() => setHabitToDelete(null)}
               >
@@ -214,6 +219,7 @@ export default function HomeScreen() {
 
               <Pressable
                 accessibilityRole="button"
+                accessibilityLabel="Confirmar eliminación del hábito"
                 style={styles.deleteButton}
                 onPress={confirmDeleteHabit}
               >
@@ -247,12 +253,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
     marginBottom: 13,
   },
   title: {
     fontSize: 19,
     fontWeight: '900',
     color: BLUE,
+    flexShrink: 1,
+  },
+  actionButton: {
+    minWidth: 48,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
   },
   action: {
     color: BLUE,
@@ -268,6 +284,7 @@ const styles = StyleSheet.create({
   },
   confirmModal: {
     width: '100%',
+    maxWidth: 420,
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 24,
@@ -277,6 +294,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '900',
     textAlign: 'center',
+    flexShrink: 1,
   },
   confirmDescription: {
     color: '#667085',
@@ -284,31 +302,41 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 12,
     marginBottom: 22,
+    flexShrink: 1,
   },
   confirmActions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
   cancelButton: {
     flex: 1,
+    minWidth: 100,
+    minHeight: 48,
     padding: 13,
     borderRadius: 12,
     backgroundColor: '#EEF2FA',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   cancelText: {
     color: BLUE,
+    fontSize: 14,
     fontWeight: '800',
   },
   deleteButton: {
     flex: 1,
+    minWidth: 100,
+    minHeight: 48,
     padding: 13,
     borderRadius: 12,
     backgroundColor: RED,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   deleteText: {
     color: '#FFFFFF',
+    fontSize: 14,
     fontWeight: '800',
   },
 });

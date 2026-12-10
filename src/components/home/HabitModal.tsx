@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import {
   Alert,
@@ -73,7 +74,11 @@ export default function HabitModal({
       onRequestClose={onClose}
     >
       <View style={styles.overlay}>
-        <View style={styles.modal}>
+        <View
+          style={styles.modal}
+          accessible
+          accessibilityLabel={habit ? 'Editar hábito' : 'Nuevo hábito'}
+        >
           <Text style={styles.heading}>
             {habit ? 'Editar hábito' : 'Nuevo hábito'}
           </Text>
@@ -90,6 +95,8 @@ export default function HabitModal({
             placeholderTextColor="#8A94A6"
             style={styles.input}
             maxLength={40}
+            accessibilityLabel="Nombre del hábito"
+            accessibilityHint="Escribe el nombre de tu hábito"
           />
 
           <Text style={styles.label}>Tu meta</Text>
@@ -100,18 +107,27 @@ export default function HabitModal({
             placeholderTextColor="#8A94A6"
             style={styles.input}
             maxLength={50}
+            accessibilityLabel="Tu meta"
+            accessibilityHint="Escribe la meta de tu hábito"
           />
 
           <Pressable
             style={styles.saveButton}
             onPress={handleSave}
+            accessibilityRole="button"
+            accessibilityLabel={habit ? 'Guardar cambios del hábito' : 'Agregar hábito'}
           >
             <Text style={styles.saveText}>
               {habit ? 'Guardar cambios' : 'Agregar hábito'}
             </Text>
           </Pressable>
 
-          <Pressable onPress={onClose} style={styles.cancelButton}>
+          <Pressable
+            onPress={onClose}
+            style={styles.cancelButton}
+            accessibilityRole="button"
+            accessibilityLabel="Cancelar y cerrar formulario"
+          >
             <Text style={styles.cancelText}>Cancelar</Text>
           </Pressable>
         </View>
@@ -139,6 +155,7 @@ const styles = StyleSheet.create({
     fontSize: 21,
     fontWeight: '900',
     textAlign: 'center',
+    flexShrink: 1,
   },
   description: {
     color: BLUE,
@@ -146,6 +163,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 12,
     marginBottom: 20,
+    flexShrink: 1,
   },
   label: {
     color: BLUE,
@@ -154,6 +172,7 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   input: {
+    minHeight: 48,
     borderWidth: 1,
     borderColor: '#8EAAEE',
     borderRadius: 12,
@@ -163,22 +182,28 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   saveButton: {
+    minHeight: 48,
     backgroundColor: ORANGE,
     padding: 14,
     borderRadius: 12,
     alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 5,
   },
   saveText: {
     color: '#FFFFFF',
     fontWeight: '800',
+    fontSize: 14,
   },
   cancelButton: {
+    minHeight: 48,
     padding: 12,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   cancelText: {
     color: '#667085',
     fontWeight: '600',
+    fontSize: 14,
   },
 });

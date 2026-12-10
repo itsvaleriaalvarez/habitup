@@ -1,12 +1,14 @@
+
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 export const GoalGrid: React.FC = () => {
-  // Matriz de 21 días con colores progresivos de verde a amarillo
   const progressDays = [
-    '#91F052', '#91F052', '#91F052', '#91F052', '#91F052', '#91F052', '#91F052',
-    '#91F052', '#91F052', '#91F052', '#91F052', '#91F052', '#91F052', '#91F052',
-    '#91F052', '#E2EC48', '#E2EC48', '#E2EC48', '#E2EC48', '#E2EC48', '#E2EC48',
+    '#91F052', '#91F052', '#91F052', '#91F052', '#91F052',
+    '#91F052', '#91F052', '#91F052', '#91F052', '#91F052',
+    '#91F052', '#91F052', '#91F052', '#91F052', '#91F052',
+    '#E2EC48', '#E2EC48', '#E2EC48', '#E2EC48', '#E2EC48',
+    '#E2EC48',
   ];
 
   return (
@@ -15,10 +17,22 @@ export const GoalGrid: React.FC = () => {
         <Text style={styles.title}>Cumplimiento de Objetivos</Text>
       </View>
 
-      <View style={styles.gridContainer}>
+      <View
+        style={styles.gridContainer}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="Progreso de objetivos de 21 días"
+        accessibilityValue={{
+          min: 0,
+          max: 21,
+          now: 21,
+          text: '21 días registrados',
+        }}
+      >
         {progressDays.map((color, idx) => (
           <View
             key={idx}
+            accessible={false}
             style={[styles.circleDot, { backgroundColor: color }]}
           />
         ))}
@@ -36,11 +50,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 14,
+    flexWrap: 'wrap',
   },
   title: {
     fontSize: 16,
     fontWeight: '600',
     color: '#2B42B6',
+    flexShrink: 1,
   },
   gridContainer: {
     flexDirection: 'row',

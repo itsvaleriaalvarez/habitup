@@ -1,3 +1,4 @@
+
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,7 +15,8 @@ import {
 } from 'react-native';
 
 const PROFILE_STORAGE_KEY = '@habitup_profile_data';
-const PRIVACY_POLICY_URL = 'https://itsvaleriaalvarez.github.io/habitup/privacidad.html';
+const PRIVACY_POLICY_URL =
+  'https://itsvaleriaalvarez.github.io/habitup/privacidad.html';
 
 const sections = [
   {
@@ -100,6 +102,7 @@ export default function ProfileSections() {
         console.error('Error al cargar el perfil:', error);
       }
     };
+
     loadProfile();
   }, []);
 
@@ -112,7 +115,11 @@ export default function ProfileSections() {
 
   const handleSaveProfile = async (sectionTitle: string) => {
     try {
-      await AsyncStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(formData));
+      await AsyncStorage.setItem(
+        PROFILE_STORAGE_KEY,
+        JSON.stringify(formData)
+      );
+
       Alert.alert(
         'Información guardada',
         `Los cambios en "${sectionTitle}" se guardaron correctamente.`
@@ -165,6 +172,9 @@ export default function ProfileSections() {
             <Pressable
               onPress={() => setExpanded(isExpanded ? null : index)}
               accessibilityRole="button"
+              accessibilityLabel={`${section.title}, ${
+                isExpanded ? 'expandida' : 'contraída'
+              }`}
               accessibilityState={{ expanded: isExpanded }}
             >
               <LinearGradient
@@ -182,6 +192,7 @@ export default function ProfileSections() {
                   name={isExpanded ? 'chevron-up' : 'chevron-down'}
                   size={21}
                   color={isExpanded ? '#FFFFFF' : '#0047D5'}
+                  accessible={false}
                 />
               </LinearGradient>
             </Pressable>
@@ -200,6 +211,7 @@ export default function ProfileSections() {
                       <Pressable
                         key={option}
                         accessibilityRole="button"
+                        accessibilityLabel={`Abrir ${option}`}
                         style={styles.option}
                         onPress={() => openHealthOption(option)}
                       >
@@ -208,6 +220,7 @@ export default function ProfileSections() {
                           name="chevron-forward"
                           size={19}
                           color="#0047D5"
+                          accessible={false}
                         />
                       </Pressable>
                     );
@@ -218,10 +231,14 @@ export default function ProfileSections() {
                       <TextInput
                         key={option}
                         value={formData[option] ?? ''}
-                        onChangeText={(text) => handleFieldChange(option, text)}
+                        onChangeText={(text) =>
+                          handleFieldChange(option, text)
+                        }
                         style={styles.input}
                         placeholder={option}
                         placeholderTextColor="#5C7CFA"
+                        accessibilityLabel={option}
+                        accessibilityHint={`Ingresa ${option.toLowerCase()}`}
                         keyboardType={
                           option === 'Edad' ||
                           option === 'Horas de sueño' ||
@@ -256,6 +273,7 @@ export default function ProfileSections() {
                         name="open-outline"
                         size={18}
                         color="#0047D5"
+                        accessible={false}
                       />
                     </Pressable>
                   );
@@ -264,10 +282,13 @@ export default function ProfileSections() {
                 {index < 4 && (
                   <Pressable
                     accessibilityRole="button"
+                    accessibilityLabel={`Guardar cambios de ${section.title}`}
                     style={styles.saveButton}
                     onPress={() => handleSaveProfile(section.title)}
                   >
-                    <Text style={styles.saveButtonText}>Guardar cambios</Text>
+                    <Text style={styles.saveButtonText}>
+                      Guardar cambios
+                    </Text>
                   </Pressable>
                 )}
               </View>
@@ -288,8 +309,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   header: {
-    minHeight: 38,
+    minHeight: 48,
     paddingHorizontal: 15,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -299,6 +321,8 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '700',
+    flex: 1,
+    flexShrink: 1,
   },
   details: {
     paddingTop: 12,
@@ -306,21 +330,23 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   input: {
-    height: 39,
+    minHeight: 48,
     borderWidth: 1,
     borderColor: '#0047D5',
     borderRadius: 16,
     paddingHorizontal: 12,
+    paddingVertical: 10,
     fontSize: 12,
     color: '#1C1C1C',
     backgroundColor: '#FFFFFF',
   },
   option: {
-    minHeight: 39,
+    minHeight: 48,
     borderWidth: 1,
     borderColor: '#0047D5',
     borderRadius: 16,
     paddingHorizontal: 12,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -330,11 +356,15 @@ const styles = StyleSheet.create({
     color: '#0047D5',
     fontSize: 12,
     fontWeight: '600',
+    flex: 1,
+    flexShrink: 1,
   },
   saveButton: {
     backgroundColor: '#B45309',
-    height: 40,
+    minHeight: 48,
     borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 4,
