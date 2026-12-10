@@ -1,9 +1,10 @@
+
 {
   "expo": {
     "name": "HabitUp",
     "slug": "habitup",
     "owner": "habitup-catoucb",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "habitup",
@@ -13,7 +14,7 @@
     },
     "android": {
       "package": "com.equipo.habitup",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

@@ -9,19 +9,20 @@ export type Habit = {
 };
 
 const STORAGE_KEY = '@habitup:habits';
+export const ONBOARDING_KEY = '@habitup:onboarding-completed';
 
 export const defaultHabits: Habit[] = [
   {
     id: '1',
     title: 'Tomar agua',
     subtitle: '6 de 8 vasos',
-    completed: true,
+    completed: false,
   },
   {
     id: '2',
     title: 'Entrenamiento',
     subtitle: '40 minutos',
-    completed: true,
+    completed: false,
   },
   {
     id: '3',
@@ -40,11 +41,10 @@ export const defaultHabits: Habit[] = [
 export async function loadHabits(): Promise<Habit[]> {
   try {
     const saved = await AsyncStorage.getItem(STORAGE_KEY);
-
-    return saved !== null ? JSON.parse(saved) : defaultHabits;
+    return saved !== null ? JSON.parse(saved) : [];
   } catch (error) {
     console.error('Error al cargar los hábitos', error);
-    return defaultHabits;
+    return [];
   }
 }
 
@@ -54,4 +54,11 @@ export async function saveHabits(habits: Habit[]): Promise<void> {
   } catch (error) {
     console.error('Error al guardar los hábitos', error);
   }
+}
+
+export async function completeOnboarding(
+  habits: Habit[]
+): Promise<void> {
+  await saveHabits(habits);
+  await AsyncStorage.setItem(ONBOARDING_KEY, 'true');
 }
