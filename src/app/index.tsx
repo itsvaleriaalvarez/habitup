@@ -1,3 +1,4 @@
+
 import { useRouter } from 'expo-router';
 import Head from 'expo-router/head';
 import { useEffect, useState } from 'react';
@@ -21,7 +22,6 @@ import WeeklyStats from '../components/home/WeeklyStats';
 
 import {
   Habit,
-  defaultHabits,
   loadHabits,
   saveHabits,
 } from '../storage/habits';
@@ -33,7 +33,7 @@ const RED = '#D93025';
 export default function HomeScreen() {
   const router = useRouter();
 
-  const [habits, setHabits] = useState<Habit[]>(defaultHabits);
+  const [habits, setHabits] = useState<Habit[]>([]);
   const [selectedHabit, setSelectedHabit] = useState<Habit | null>(null);
   const [habitToDelete, setHabitToDelete] = useState<Habit | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
